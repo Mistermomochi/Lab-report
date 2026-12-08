@@ -3,3 +3,4 @@
 - Лаба 2: FineReader — в процессе
 - Лаба 3: Jupyter — выполнено (Kaggle Notebook)
 - Лаба 4: GitHub — этот репозиторий
+![Uploading image.png…]()
