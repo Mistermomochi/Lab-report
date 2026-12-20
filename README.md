@@ -1,8 +1,6 @@
-# Shop (Django)
+# Лабораторные работы
+- Лаба 1: Trello и Notion — выполнено (аналог Trello: YouGile)
+- Лаба 2: FineReader — в процессе
+- Лаба 3: Jupyter — выполнено (Kaggle Notebook)
+- Лаба 4: GitHub — этот репозиторий
 
-## Запуск
-1. `python -m venv venv`
-2. `source venv/Scripts/activate` (Windows Git Bash) или `venv\Scripts\activate`
-3. `pip install -r requirements.txt`
-4. `python manage.py migrate`
-5. `python manage.py runserver`
