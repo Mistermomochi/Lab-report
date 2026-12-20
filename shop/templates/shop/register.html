@@ -1,0 +1,22 @@
+{% extends 'shop/base.html' %}
+{% block title %}Регистрация — ТехноДом{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="td-card rounded-4 p-4">
+      <h3 class="td-section-title mb-4">Регистрация</h3>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label">{{ field.label }}</label>
+            <input type="{{ field.field.widget.input_type }}" name="{{ field.name }}" class="form-control">
+            {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+        <button class="btn td-btn-accent w-100">Создать аккаунт</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

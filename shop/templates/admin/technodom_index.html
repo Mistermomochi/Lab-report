@@ -1,0 +1,17 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<div style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-radius:14px;padding:24px;margin-bottom:24px;">
+  <h2 style="color:#ff6b35;margin-top:0;">Сводка продаж «ТехноДом»</h2>
+  <div style="display:flex;gap:32px;flex-wrap:wrap;">
+    <div><strong style="font-size:24px;">{{ stats.orders_today }}</strong><br>заказов сегодня</div>
+    <div><strong style="font-size:24px;">{{ stats.revenue_today }} ₽</strong><br>выручка за сегодня (оплаченные)</div>
+    <div><strong style="font-size:24px;">{{ stats.total_products }}</strong><br>товаров в продаже</div>
+    <div>
+      <strong style="font-size:24px;">
+        {% for s in stats.orders_by_status %}{{ s.status }}: {{ s.count }}{% if not forloop.last %} · {% endif %}{% endfor %}
+      </strong><br>заказы по статусам
+    </div>
+  </div>
+</div>
+{{ block.super }}
+{% endblock %}

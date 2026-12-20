@@ -1,0 +1,71 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ТехноДом — интернет-магазин бытовой техники{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="td-body">
+<header class="td-header">
+  <div class="container">
+    <div class="row align-items-center py-3 gx-3">
+      <div class="col-auto">
+        <a href="{% url 'shop:home' %}" class="td-logo">Техно<span>Дом</span></a>
+      </div>
+      <div class="col d-none d-lg-block">
+        <form class="d-flex" method="get" action="{% url 'shop:catalog' %}">
+          <input class="form-control td-search" type="search" name="q"
+                 placeholder="Поиск по каталогу..." value="{{ request.GET.q }}">
+          <button class="btn td-btn-accent ms-2" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+      <div class="col-auto ms-auto d-flex align-items-center gap-3 flex-nowrap">
+        {% if user.is_authenticated %}
+          <a href="{% url 'shop:orders' %}" class="td-nav-link"><i class="bi bi-person-circle"></i> Мои заказы</a>
+          <a href="{% url 'shop:logout' %}" class="td-nav-link">Выйти</a>
+        {% else %}
+          <a href="{% url 'shop:login' %}" class="td-nav-link"><i class="bi bi-box-arrow-in-right"></i> Войти</a>
+          <a href="{% url 'shop:register' %}" class="td-nav-link">Регистрация</a>
+        {% endif %}
+        <a href="{% url 'shop:cart' %}" class="td-cart-btn">
+          <i class="bi bi-cart3"></i>
+          <span class="badge rounded-pill td-badge">{{ cart|length }}</span>
+        </a>
+      </div>
+    </div>
+    <nav class="td-nav">
+      <a class="td-nav-item" href="{% url 'shop:catalog' %}">Все товары</a>
+      {% for cat in categories_nav %}
+        <a class="td-nav-item" href="{% url 'shop:catalog' %}?category={{ cat.slug }}">{{ cat.name }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+
+{% if messages %}
+<div class="container mt-3">
+  {% for message in messages %}
+    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<main class="container my-4">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="td-footer mt-5 py-4">
+  <div class="container d-flex justify-content-between flex-wrap gap-2 small">
+    <span>© 2026 «ТехноДом» — бытовая техника · г. Улан-Удэ</span>
+    <span>Курсовой проект · Python + Django</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

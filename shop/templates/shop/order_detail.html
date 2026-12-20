@@ -1,0 +1,27 @@
+{% extends 'shop/base.html' %}
+{% block title %}Заказ №{{ order.pk }} — ТехноДом{% endblock %}
+{% block content %}
+<h2 class="td-section-title mb-1">Заказ №{{ order.pk }}</h2>
+<p>
+  {% if order.status == 'new' %}<span class="badge bg-warning text-dark">Новый</span>
+  {% elif order.status == 'paid' %}<span class="badge bg-success">Оплачен</span>
+  {% elif order.status == 'shipped' %}<span class="badge bg-info text-dark">Отправлен</span>
+  {% elif order.status == 'done' %}<span class="badge bg-primary">Выполнен</span>
+  {% else %}<span class="badge bg-danger">Отменен</span>{% endif %}
+  <span class="text-muted">от {{ order.created_at|date:"d.m.Y H:i" }}</span>
+</p>
+<div class="td-card rounded-3 p-4 mt-3">
+  {% for item in order.items.all %}
+    <div class="d-flex justify-content-between py-2 border-bottom">
+      <span>{{ item.product.name }} × {{ item.quantity }}</span>
+      <span>{{ item.get_line_total|floatformat:0 }} ₽</span>
+    </div>
+  {% endfor %}
+  <div class="d-flex justify-content-between fw-bold mt-3">
+    <span>Итого</span><span class="td-price">{{ order.total_price|floatformat:0 }} ₽</span>
+  </div>
+</div>
+{% if order.status == 'new' %}
+<a href="{% url 'shop:pay' order.pk %}" class="btn td-btn-accent mt-3">Перейти к оплате</a>
+{% endif %}
+{% endblock %}

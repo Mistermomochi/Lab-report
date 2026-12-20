@@ -1,0 +1,13 @@
+{% extends 'shop/base.html' %}
+{% block title %}Мои заказы — ТехноДом{% endblock %}
+{% block content %}
+<h2 class="td-section-title mb-4">Мои заказы</h2>
+{% for order in orders %}
+  <a href="{% url 'shop:order_detail' order.pk %}" class="td-card rounded-3 p-3 mb-3 d-flex justify-content-between text-decoration-none">
+    <span>Заказ №{{ order.pk }} · {{ order.created_at|date:"d.m.Y" }}</span>
+    <span class="fw-semibold td-price">{{ order.total_price|floatformat:0 }} ₽</span>
+  </a>
+{% empty %}
+  <p class="text-muted">Заказов пока нет.</p>
+{% endfor %}
+{% endblock %}

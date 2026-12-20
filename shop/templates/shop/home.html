@@ -1,0 +1,29 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<div class="td-hero rounded-4 p-5 mb-5 text-center">
+  <h1 class="display-5 fw-bold">Техника для дома — <span class="td-accent">просто</span></h1>
+  <p class="lead">Смартфоны, ноутбуки, аудиотехника и всё для умного дома. Заказ онлайн за пару минут.</p>
+  <a href="{% url 'shop:catalog' %}" class="btn td-btn-accent btn-lg px-4">Перейти в каталог</a>
+</div>
+
+<h2 class="td-section-title mb-3">Категории</h2>
+<div class="row g-3 mb-5">
+  {% for cat in categories %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <a href="{% url 'shop:catalog' %}?category={{ cat.slug }}" class="td-cat-card">
+        <i class="bi bi-hdd-network"></i>
+        <span>{{ cat.name }}</span>
+      </a>
+    </div>
+  {% empty %}
+    <p class="text-muted">Категории ещё не добавлены — заполните каталог в админке.</p>
+  {% endfor %}
+</div>
+
+<h2 class="td-section-title mb-3">Новинки</h2>
+<div class="row g-4">
+  {% for product in new_products %}
+    {% include 'shop/_product_card.html' %}
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'shop/base.html' %}
+{% block title %}Каталог — ТехноДом{% endblock %}
+{% block content %}
+<div class="row">
+  <aside class="col-lg-3 mb-4">
+    <div class="td-filter-card p-3 rounded-3">
+      <h5 class="td-section-title">Фильтры</h5>
+      <form method="get">
+        {% if current_category %}<input type="hidden" name="category" value="{{ current_category.slug }}">{% endif %}
+        {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+        <div class="mb-3">
+          <label class="form-label">Категория</label>
+          <select name="category" class="form-select">
+            <option value="">Все категории</option>
+            {% for cat in categories %}
+              <option value="{{ cat.slug }}" {% if current_category.slug == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Цена, ₽</label>
+          <div class="d-flex gap-2">
+            <input type="number" name="min_price" class="form-control" placeholder="от" value="{{ request.GET.min_price }}">
+            <input type="number" name="max_price" class="form-control" placeholder="до" value="{{ request.GET.max_price }}">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Сортировка</label>
+          <select name="sort" class="form-select">
+            <option value="new" {% if sort == 'new' %}selected{% endif %}>Сначала новинки</option>
+            <option value="cheap" {% if sort == 'cheap' %}selected{% endif %}>Сначала дешёвые</option>
+            <option value="expensive" {% if sort == 'expensive' %}selected{% endif %}>Сначала дорогие</option>
+          </select>
+        </div>
+        <button class="btn td-btn-accent w-100">Применить</button>
+        <a href="{% url 'shop:catalog' %}" class="btn btn-outline-secondary w-100 mt-2">Сбросить</a>
+      </form>
+    </div>
+  </aside>
+
+  <div class="col-lg-9">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+      <h4 class="td-section-title mb-0">
+        {% if current_category %}{{ current_category.name }}{% elif q %}Поиск: «{{ q }}»{% else %}Все товары{% endif %}
+        <span class="text-muted fs-6">({{ page_obj.paginator.count }})</span>
+      </h4>
+    </div>
+    <div class="row g-4">
+      {% for product in page_obj %}
+        {% include 'shop/_product_card.html' %}
+      {% empty %}
+        <p class="text-muted">Ничего не найдено. Попробуйте изменить фильтры.</p>
+      {% endfor %}
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="mt-4">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&{{ request.GET.urlencode|cut:'page=' }}">←</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&{{ request.GET.urlencode|cut:'page=' }}">→</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

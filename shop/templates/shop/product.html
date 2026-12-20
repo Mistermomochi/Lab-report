@@ -1,0 +1,37 @@
+{% extends 'shop/base.html' %}
+{% block title %}{{ product.name }} — ТехноДом{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'shop:catalog' %}">Каталог</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'shop:catalog' %}?category={{ product.category.slug }}">{{ product.category.name }}</a></li>
+    <li class="breadcrumb-item active">{{ product.name }}</li>
+  </ol>
+</nav>
+<div class="row g-4">
+  <div class="col-md-6">
+    {% if product.image %}
+      <img src="{{ product.image }}" class="img-fluid rounded-3 td-product-img-lg" alt="{{ product.name }}">
+    {% else %}
+      <div class="td-product-img-lg td-product-placeholder rounded-3"><i class="bi bi-image fs-1"></i></div>
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    <h1 class="h3">{{ product.name }}</h1>
+    <div class="td-price fs-2 mb-3">{{ product.price|floatformat:0 }} ₽</div>
+    <p class="text-muted">{{ product.description|default:"Описание отсутствует." }}</p>
+    <p>
+      {% if product.stock %}<span class="badge bg-success">В наличии: {{ product.stock }} шт.</span>
+      {% else %}<span class="badge bg-danger">Нет в наличии</span>{% endif %}
+    </p>
+    <form method="post" action="{% url 'shop:cart_add' %}" class="d-flex gap-2 mt-4">
+      {% csrf_token %}
+      <input type="hidden" name="product_id" value="{{ product.id }}">
+      <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control td-qty">
+      <button class="btn td-btn-accent btn-lg" {% if not product.stock %}disabled{% endif %}>
+        <i class="bi bi-cart-plus"></i> В корзину
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
