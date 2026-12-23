@@ -29,57 +29,23 @@
 ## Структура проекта
 
 ```text
-C:\Users\User\Desktop\shop\config                                   
-C:\Users\User\Desktop\shop\shop                                     
-C:\Users\User\Desktop\shop\db.sqlite3                               
-C:\Users\User\Desktop\shop\manage.py                                
-C:\Users\User\Desktop\shop\my_project.zip                           
-C:\Users\User\Desktop\shop\README.md                                
-C:\Users\User\Desktop\shop\requirements.txt                         
-C:\Users\User\Desktop\shop\tree.txt                                 
-C:\Users\User\Desktop\shop\config\asgi.py                           
-C:\Users\User\Desktop\shop\config\settings.py                       
-C:\Users\User\Desktop\shop\config\urls.py                           
-C:\Users\User\Desktop\shop\config\wsgi.py                           
-C:\Users\User\Desktop\shop\config\__init__.py                       
-C:\Users\User\Desktop\shop\shop\management                          
-C:\Users\User\Desktop\shop\shop\migrations                          
-C:\Users\User\Desktop\shop\shop\static                              
-C:\Users\User\Desktop\shop\shop\templates                           
-C:\Users\User\Desktop\shop\shop\admin.py                            
-C:\Users\User\Desktop\shop\shop\apps.py                             
-C:\Users\User\Desktop\shop\shop\cart.py                             
-C:\Users\User\Desktop\shop\shop\context_processors.py               
-C:\Users\User\Desktop\shop\shop\forms.py                            
-C:\Users\User\Desktop\shop\shop\models.py                           
-C:\Users\User\Desktop\shop\shop\tests.py                            
-C:\Users\User\Desktop\shop\shop\urls.py                             
-C:\Users\User\Desktop\shop\shop\views.py                            
-C:\Users\User\Desktop\shop\shop\__init__.py                         
-C:\Users\User\Desktop\shop\shop\management\commands                 
-C:\Users\User\Desktop\shop\shop\management\__init__.py              
-C:\Users\User\Desktop\shop\shop\management\commands\seed_catalog.py 
-C:\Users\User\Desktop\shop\shop\management\commands\__init__.py     
-C:\Users\User\Desktop\shop\shop\migrations\0001_initial.py          
-C:\Users\User\Desktop\shop\shop\migrations\__init__.py              
-C:\Users\User\Desktop\shop\shop\static\css                          
-C:\Users\User\Desktop\shop\shop\static\css\style.css                
-C:\Users\User\Desktop\shop\shop\templates\admin                     
-C:\Users\User\Desktop\shop\shop\templates\shop                      
-C:\Users\User\Desktop\shop\shop\templates\admin\technodom_index.html
-C:\Users\User\Desktop\shop\shop\templates\shop\base.html            
-C:\Users\User\Desktop\shop\shop\templates\shop\cart.html            
-C:\Users\User\Desktop\shop\shop\templates\shop\catalog.html         
-C:\Users\User\Desktop\shop\shop\templates\shop\checkout.html        
-C:\Users\User\Desktop\shop\shop\templates\shop\home.html            
-C:\Users\User\Desktop\shop\shop\templates\shop\login.html           
-C:\Users\User\Desktop\shop\shop\templates\shop\orders.html          
-C:\Users\User\Desktop\shop\shop\templates\shop\order_detail.html    
-C:\Users\User\Desktop\shop\shop\templates\shop\pay.html             
-C:\Users\User\Desktop\shop\shop\templates\shop\product.html         
-C:\Users\User\Desktop\shop\shop\templates\shop\register.html        
-C:\Users\User\Desktop\shop\shop\templates\shop\_product_card.html   
-
+shop/
+├── config/                 # настройки проекта (settings, urls, wsgi)
+├── shop/                   # приложение магазина
+│   ├── models.py           # Category, Product, Order, OrderItem
+│   ├── views.py            # каталог, карточка, корзина, заказ, оплата
+│   ├── urls.py             # маршруты приложения
+│   ├── forms.py            # форма оформления заказа
+│   ├── admin.py            # панель администратора + кастомная сводка
+│   ├── cart.py             # класс Cart (корзина на сессиях)
+│   ├── context_processors.py # счётчик корзины в шапке
+│   ├── management/commands/seed_catalog.py  # наполнение каталога
+│   ├── templates/shop/     # HTML-шаблоны страниц
+│   └── static/css/         # стили (тёмно-синий + оранжевый акцент)
+├── templates/admin/        # кастомная главная страница админки
+├── db.sqlite3              # база данных (не коммитить в git)
+├── manage.py
+└── requirements.txt        # зависимости
 
 ## Установка и запуск
 
