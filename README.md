@@ -27,23 +27,24 @@
 ---
 
 ## Структура проекта
+
 shop/
-├── config/ # настройки проекта (settings, urls, wsgi)
-├── shop/ # приложение магазина
-│ ├── models.py # Category, Product, Order, OrderItem
-│ ├── views.py # каталог, карточка, корзина, заказ, оплата
-│ ├── urls.py # маршруты приложения
-│ ├── forms.py # форма оформления заказа
-│ ├── admin.py # панель администратора + кастомная сводка
-│ ├── cart.py # класс Cart (корзина на сессиях)
-│ ├── context_processors.py # счётчик корзины в шапке
-│ ├── management/commands/seed_catalog.py # наполнение каталога
-│ ├── templates/shop/ # HTML-шаблоны страниц
-│ └── static/css/ # стили (тёмно-синий + оранжевый акцент)
-├── templates/admin/ # кастомная главная страница админки
-├── db.sqlite3 # база данных (не коммитить в git)
+├── config/                 # настройки проекта (settings, urls, wsgi)
+├── shop/                   # приложение магазина
+│   ├── models.py           # Category, Product, Order, OrderItem
+│   ├── views.py            # каталог, карточка, корзина, заказ, оплата
+│   ├── urls.py             # маршруты приложения
+│   ├── forms.py            # форма оформления заказа
+│   ├── admin.py            # панель администратора + кастомная сводка
+│   ├── cart.py             # класс Cart (корзина на сессиях)
+│   ├── context_processors.py # счётчик корзины в шапке
+│   ├── management/commands/seed_catalog.py  # наполнение каталога
+│   ├── templates/shop/     # HTML-шаблоны страниц
+│   └── static/css/         # стили (тёмно-синий + оранжевый акцент)
+├── templates/admin/        # кастомная главная страница админки
+├── db.sqlite3              # база данных (не коммитить в git)
 ├── manage.py
-└── requirements.txt # зависимости---
+└── requirements.txt        # зависимости
 
 ## Установка и запуск
 
