@@ -43,9 +43,7 @@ shop/
 ├── templates/admin/ # кастомная главная страница админки
 ├── db.sqlite3 # база данных (не коммитить в git)
 ├── manage.py
-└── requirements.txt # зависимости
-
----
+└── requirements.txt # зависимости---
 
 ## Установка и запуск
 
